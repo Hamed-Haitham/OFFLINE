@@ -1,20 +1,31 @@
 [gd_scene format=3 uid="uid://blv1embr8tajp"]
 
+[ext_resource type="Script" uid="uid://d0mt1v3ypu4b7" path="res://TitleScreen.gd" id="1_fnlyl"]
+
 [node name="TitleScreen" type="Control" unique_id=1486131476]
 layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_fnlyl")
 
 [node name="Backgound" type="ColorRect" parent="." unique_id=2037670365]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=856184111]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="Menu" type="VBoxContainer" parent="CenterContainer" unique_id=444912349]
 layout_mode = 2
