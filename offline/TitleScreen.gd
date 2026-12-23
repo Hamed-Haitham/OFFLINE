@@ -30,6 +30,9 @@ func _ready() -> void:
 	style_button(new_game_button)
 	style_button(load_game_button)
 	style_button(exit_button)
+	new_game_button.pressed.connect(_on_new_game_pressed)
+	load_game_button.pressed.connect(_on_load_game_pressed)
+	exit_button.pressed.connect(_on_exit_pressed)
 func style_label(label, color, font_size):
 	label.add_theme_color_override( 'font_color', color)
 	label.add_theme_font_size_override('font_size', font_size)
@@ -53,7 +56,14 @@ func style_button(button):
 	button.add_theme_font_size_override('font_size', 20)
 	button.custom_minimum_size = Vector2(360, 59)
 	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		
+func _on_new_game_pressed():
+	status_label.text = 'new Game Selected'
+	print('New Game selected!!')
+func _on_load_game_pressed():
+	status_label.text = 'no Saved Games found'
+	print('Load Game selected!!')
+func _on_exit_pressed():
+	get_tree().quit()
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
