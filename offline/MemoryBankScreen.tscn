@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://skxd0bmvui3v"]
 
+[ext_resource type="Script" uid="uid://b8p55k3qee7nb" path="res://MemoryBankScreen.gd" id="1_3fi31"]
+
 [node name="MemoryBankScreen" type="Control" unique_id=903586806]
 layout_mode = 3
 anchors_preset = 15
@@ -7,6 +9,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_3fi31")
 
 [node name="Background" type="ColorRect" parent="." unique_id=467669936]
 layout_mode = 1
