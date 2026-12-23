@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://skxd0bmvui3v"]
+
+[node name="MemoryBankScreen" type="Control" unique_id=903586806]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="." unique_id=467669936]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=864204110]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Menu" type="VBoxContainer" parent="CenterContainer" unique_id=1501668441]
+layout_mode = 2
+
+[node name="HeaderLabel" type="Label" parent="CenterContainer/Menu" unique_id=1479787642]
+layout_mode = 2
+
+[node name="InstructionLabel" type="Label" parent="CenterContainer/Menu" unique_id=964445094]
+layout_mode = 2
+
+[node name="Slot1Button" type="Button" parent="CenterContainer/Menu" unique_id=1409020735]
+layout_mode = 2
+
+[node name="Slot2Button" type="Button" parent="CenterContainer/Menu" unique_id=784208893]
+layout_mode = 2
+
+[node name="Slot3Button" type="Button" parent="CenterContainer/Menu" unique_id=871969354]
+layout_mode = 2
+
+[node name="StatusLabel" type="Label" parent="CenterContainer/Menu" unique_id=572949637]
+layout_mode = 2
+
+[node name="BackButton" type="Button" parent="CenterContainer/Menu" unique_id=225502786]
+layout_mode = 2
+
+[node name="OverwriteDialog" type="ConfirmationDialog" parent="." unique_id=2080970394]
