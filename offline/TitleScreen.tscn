@@ -5,3 +5,40 @@ layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+
+[node name="Backgound" type="ColorRect" parent="." unique_id=2037670365]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=856184111]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Menu" type="VBoxContainer" parent="CenterContainer" unique_id=444912349]
+layout_mode = 2
+
+[node name="SystemLabel" type="Label" parent="CenterContainer/Menu" unique_id=1311121222]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/Menu" unique_id=102820981]
+layout_mode = 2
+
+[node name="SubtitleLabel" type="Label" parent="CenterContainer/Menu" unique_id=816882919]
+layout_mode = 2
+
+[node name="NewGameButton" type="Button" parent="CenterContainer/Menu" unique_id=1456614362]
+layout_mode = 2
+
+[node name="LoadGameButton" type="Button" parent="CenterContainer/Menu" unique_id=343688317]
+layout_mode = 2
+
+[node name="ExitButton" type="Button" parent="CenterContainer/Menu" unique_id=729059295]
+layout_mode = 2
+
+[node name="StatusLabel" type="Label" parent="CenterContainer/Menu" unique_id=628725038]
+layout_mode = 2
+
+[node name="FooterLabel" type="Label" parent="CenterContainer/Menu" unique_id=1079650570]
+layout_mode = 2
