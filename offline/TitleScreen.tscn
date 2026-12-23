@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://blv1embr8tajp"]
+
+[node name="TitleScreen" type="Control" unique_id=1486131476]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
