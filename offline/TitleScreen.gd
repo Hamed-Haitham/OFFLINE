@@ -57,8 +57,7 @@ func style_button(button):
 	button.custom_minimum_size = Vector2(360, 59)
 	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 func _on_new_game_pressed():
-	status_label.text = 'new Game Selected'
-	print('New Game selected!!')
+	
 func _on_load_game_pressed():
 	status_label.text = 'no Saved Games found'
 	print('Load Game selected!!')

@@ -32,7 +32,12 @@ func _on_slot_pressed(slot_number):
 			_create_new_game(slot_number)
 	else:
 		if not SaveManager.slot_exists(slot_number):
-			
+			status_label.text = 'no data found in this memory bank'
+			return
+		if SaveManager.load_slot(slot_number):
+			status_label.text = 'memory bank %02d loaded successfully ' %slot_number
+			print('loaded game data:', SaveManager.active_data)
+		else: status_label.text = 'Error: save file could not be read'
 func _on_overwrite_confirmed():
 	if selected_slot >0:
 		_create_new_game(selected_slot)
