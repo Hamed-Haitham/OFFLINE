@@ -66,8 +66,8 @@ func _style_button(button):
 	button.add_theme_stylebox_override('normal', normal_style)
 	button.add_theme_stylebox_override('hover', hover_style)
 	button.add_theme_stylebox_override('pressed', pressed_style)
-	button.add_theme_stylebox_override('font_color', Color('#DDFBFF'))
-	button.add_theme_stylebox_override('font_size', 17)
+	button.add_theme_color_override('font_color',Color('#DDFBFF'))
+	button.add_theme_font_size_override('font_size', 17)
 	button.custom_minimum_size = Vector2(550, 90)
 func refresh_slots():
 	if SaveManager.selection_mode == 'new':
@@ -77,6 +77,8 @@ func refresh_slots():
 	for slot_number in range(1,4):
 		var slot_button = get_node('CenterContainer/Menu/Slot%dButton' % slot_number)
 		var data = SaveManager.read_slot(slot_number)
+		if typeof(data) != TYPE_DICTIONARY:
+			data={}
 		if data.is_empty():
 			slot_button.text = 'memory bank %02d // empty\nNo saved Data,select to begin' %slot_number
 		else:

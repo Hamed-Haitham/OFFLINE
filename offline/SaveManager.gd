@@ -41,20 +41,45 @@ func create_new_game(slot_number):
 	}
 	return save_current_game()
 func save_current_game():
-	if active_slot == 0:
+	if active_slot < 1 or active_slot > SLOT_COUNT:
+		push_error('no valid save slot selected!')
 		return false
 	active_data['last_saved'] = Time.get_datetime_string_from_system()
 	var file = FileAccess.open(get_save_path(active_slot), FileAccess.WRITE)
 	if file == null:
 		push_error('could not save the game')
 		return false
+	var json_text = JSON.stringify(active_data, '\t')
+	file.store_string(json_text)
+	file.flush()
+	file.close()
+	print('game saved sucessfully!')
+	print('Save location: ', get_save_path(active_slot))
+	return true
 func read_slot(slot_number):
+	if slot_number < 1 or slot_number > SLOT_COUNT:
+		return {}
 	if not slot_exists(slot_number):
 		return{}
 	var file = FileAccess.open(get_save_path(slot_number), FileAccess.READ)
 	if file == null:
+		push_warning('could not open save file')
 		return {}
-	var loaded_data = JSON.parse_string(file.get_as_text())
+	var json_text = file.get_as_text()
+	file.close()
+	if json_text.strip_edges().is_empty():
+		push_warning('save file is empty')
+		return {}
+	var json = JSON.new()
+	var error = json.parse(json_text)
+	if error != OK:
+		push_warning('invalid save file' + json.get_error_message())
+		return{}
+	var loaded_data = json.data
+	if typeof(loaded_data) != TYPE_DICTIONARY:
+		push_warning('save data has an invalid format')
+		return {}
+	return loaded_data
 func load_slot(slot_number):
 	var loaded_data = read_slot(slot_number)
 	if loaded_data.is_empty():
@@ -63,5 +88,3 @@ func load_slot(slot_number):
 	active_data = loaded_data
 	return true
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass

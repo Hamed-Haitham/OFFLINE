@@ -57,10 +57,11 @@ func style_button(button):
 	button.custom_minimum_size = Vector2(360, 59)
 	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 func _on_new_game_pressed():
-	
+	SaveManager.selection_mode = 'new'
+	get_tree().change_scene_to_file('res://MemoryBankScreen.tscn')
 func _on_load_game_pressed():
-	status_label.text = 'no Saved Games found'
-	print('Load Game selected!!')
+	SaveManager.selection_mode = 'load'
+	get_tree().change_scene_to_file("res://MemoryBankScreen.tscn")
 func _on_exit_pressed():
 	get_tree().quit()
 # Called every frame. 'delta' is the elapsed time since the previous frame.
