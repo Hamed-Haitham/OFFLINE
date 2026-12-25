@@ -1,4 +1,23 @@
 extends Node2D
+var rain_drops: Array[Vector2] = []
+var rain_speed:float =150
+var rain_count: int =45
+func _ready() -> void:
+	randomize()
+	for i in range(rain_count):
+		var random_x = randf_range(715,1175)
+		var random_y = randf_range(100,360)
+		rain_drops.append(Vector2(random_x,random_y))
+func _process(delta) -> void:
+	for i in range(rain_drops.size()):
+		var drop = rain_drops[i]
+		drop.x -= 18 * delta
+		drop.y += rain_speed * delta
+		if drop.y > 365:
+			drop.x = randf_range(715,1175)
+			drop.y = randf_range(98,120)
+		rain_drops[i] = drop
+	queue_redraw()
 func _draw():
 	draw_rect(Rect2(0,0,1280,720), Color('#101923'))
 	draw_rect(Rect2(0,0,1280,570),Color('#202D39'))
@@ -29,12 +48,10 @@ func _draw():
 	draw_rect(Rect2(0,350,650,4),Color('#34404A'))
 	draw_rect(Rect2(80,55,12,400),Color('#111A24'))
 	draw_rect(Rect2(95,55,5,400),Color('#53616B'))
-	for i in range(18):
-		var rain_x = 720 + (i * 25)
-		var rain_y = 110 + ((i * 37)%230)
+	for drop in rain_drops:
 		draw_line(
-			Vector2(rain_x,rain_y),
-			Vector2(rain_x -5, rain_y + 13),
-			Color('#527D99'),
+			drop,
+			drop + Vector2(-4, 12),
+			Color(0.35,0.62,0.78,0.75),
 			2.0
 		)

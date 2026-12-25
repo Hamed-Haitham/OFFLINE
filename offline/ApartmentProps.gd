@@ -168,4 +168,27 @@ func _draw():
 	draw_rect(Rect2(575,385,30,8),Color('#1C252D'))
 	draw_rect(Rect2(580,387,20,4),Color('#A2ADB3'))
 	draw_rect(Rect2(584,406,12,8),Color('#D39A5B'))
-	
+	draw_rect(Rect2(360,427,10,5),Color('#536D85'))
+	draw_rect(Rect2(490,432,12,4),Color('#C98F70'))
+	draw_circle(
+		Vector2(520,430),
+		2,
+		Color('#A8B4BC')
+	)
+	draw_circle(
+		Vector2(535,438),
+		2,
+		Color('#A8B4BC')
+	)
+	draw_line(
+		Vector2(540,405),
+		Vector2(552,430),
+		Color('#AA8057'),
+		4
+	)
+	draw_line(
+		Vector2(540, 405),
+		Vector2(538,401),
+		Color('#B7C3C9'),
+		2
+	)

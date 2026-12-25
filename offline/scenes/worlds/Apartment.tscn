@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://ce8qvahbhg2mf" path="res://scenes/worlds/Background.gd" id="1_wlkti"]
 [ext_resource type="Script" uid="uid://cjg5hcv7bxgur" path="res://ApartmentProps.gd" id="2_ev0cd"]
+[ext_resource type="AudioStream" uid="uid://c27c28homk6kn" path="res://assets/audio/ambience/rain_loop.ogg" id="3_ijk1b"]
+[ext_resource type="AudioStream" uid="uid://cry73n5amurb6" path="res://assets/audio/ambience/city_hum.mp3" id="4_ep7eq"]
 
 [node name="Apartment" type="Node2D" unique_id=1773193923]
 
@@ -12,3 +14,17 @@ script = ExtResource("1_wlkti")
 script = ExtResource("2_ev0cd")
 
 [node name="Characters" type="Node2D" parent="." unique_id=1090221216]
+
+[node name="Audio" type="Node" parent="." unique_id=1737390983]
+
+[node name="RainPlayer" type="AudioStreamPlayer" parent="Audio" unique_id=1684112833]
+stream = ExtResource("3_ijk1b")
+volume_db = -18.0
+autoplay = true
+parameters/looping = true
+
+[node name="CityPlayer" type="AudioStreamPlayer" parent="Audio" unique_id=1242031033]
+stream = ExtResource("4_ep7eq")
+volume_db = -26.0
+autoplay = true
+parameters/looping = true
