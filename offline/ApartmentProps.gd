@@ -163,3 +163,9 @@ func _draw():
 		Color('#B17B42'),
 		1
 	)
+	draw_rect(Rect2(555,393,70,36),Color('#273441'))
+	draw_rect(Rect2(559,399,62,25),Color('#45535D'))
+	draw_rect(Rect2(575,385,30,8),Color('#1C252D'))
+	draw_rect(Rect2(580,387,20,4),Color('#A2ADB3'))
+	draw_rect(Rect2(584,406,12,8),Color('#D39A5B'))
+	
