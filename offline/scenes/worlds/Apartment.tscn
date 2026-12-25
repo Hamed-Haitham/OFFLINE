@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c4xn6dtrub8vw"]
 
 [ext_resource type="Script" uid="uid://ce8qvahbhg2mf" path="res://scenes/worlds/Background.gd" id="1_wlkti"]
+[ext_resource type="Script" uid="uid://cjg5hcv7bxgur" path="res://ApartmentProps.gd" id="2_ev0cd"]
 
 [node name="Apartment" type="Node2D" unique_id=1773193923]
 
@@ -8,5 +9,6 @@
 script = ExtResource("1_wlkti")
 
 [node name="Props" type="Node2D" parent="." unique_id=1373981761]
+script = ExtResource("2_ev0cd")
 
 [node name="Characters" type="Node2D" parent="." unique_id=1090221216]

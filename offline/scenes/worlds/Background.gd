@@ -25,4 +25,16 @@ func _draw():
 	draw_rect(Rect2(1070,175,10,6),Color('#42D9E8'))
 	draw_rect(Rect2(1100,210,10,6),Color('#42D9E8'))
 	draw_rect(Rect2(1130,175,10,6),Color('#42D9E8'))
-	for i in range()
+	draw_rect(Rect2(0,100,650,5),Color('#34404A'))
+	draw_rect(Rect2(0,350,650,4),Color('#34404A'))
+	draw_rect(Rect2(80,55,12,400),Color('#111A24'))
+	draw_rect(Rect2(95,55,5,400),Color('#53616B'))
+	for i in range(18):
+		var rain_x = 720 + (i * 25)
+		var rain_y = 110 + ((i * 37)%230)
+		draw_line(
+			Vector2(rain_x,rain_y),
+			Vector2(rain_x -5, rain_y + 13),
+			Color('#527D99'),
+			2.0
+		)
