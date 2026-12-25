@@ -128,3 +128,38 @@ func _draw():
 		Color('#8CABB8'),
 		1
 	)
+	draw_line(
+		Vector2(427,411),
+		Vector2(423,415),
+		Color('#8CABB8'),
+		1
+	)
+	draw_circle(
+		Vector2(454,410),
+		3,
+		Color('#42E8F5')
+	)
+	draw_line(
+		Vector2(480,416),
+		Vector2(493,425),
+		Color('#171D27'),
+		4
+	)
+	draw_line(
+		Vector2(493,425),
+		Vector2(505,419),
+		Color('#171D27'),
+		4
+	)
+	draw_line(
+		Vector2(505,419),
+		Vector2(512,434),
+		Color('#171D27'),
+		4
+	)
+	draw_line(
+		Vector2(505,419),
+		Vector2(512,434),
+		Color('#B17B42'),
+		1
+	)
