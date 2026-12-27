@@ -37,14 +37,24 @@ func create_new_game(slot_number):
 		'max_health': 100,
 		'headset_level':1,
 		'abilities': ['PING'],
+		'scene_path':'res://scenes/worlds/Apartment.tscn',
+		'player_position':[0,0],
 		'last_saved': Time.get_datetime_string_from_system()
 	}
-	return save_current_game()
-func save_current_game():
+	return save_current_game(false)
+func save_current_game(capture_runtime: bool = true):
 	if active_slot < 1 or active_slot > SLOT_COUNT:
 		push_error('no valid save slot selected!')
 		return false
 	active_data['last_saved'] = Time.get_datetime_string_from_system()
+	if capture_runtime:
+		var current_scene = get_tree().current_scene
+		if current_scene != null and current_scene.scene_file_path !='':
+			active_data['scene_path'] = current_scene.scene_file_path
+		var players = get_tree().get_nodes_in_group('player')
+		if players.size() > 0 and players[0] is Node2D:
+			var player =players[0] as Node2D
+			active_data['player_position'] = [player.global_position.x,player.global_position.y]
 	var file = FileAccess.open(get_save_path(active_slot), FileAccess.WRITE)
 	if file == null:
 		push_error('could not save the game')
