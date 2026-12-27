@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://cq3talmdkru2d"]
+
+[ext_resource type="Script" uid="uid://dce6wrid3i5on" path="res://scripts/dialogue/CutsceneManager.gd" id="1_556qu"]
+
+[node name="CutsceneManager" type="CanvasLayer" unique_id=1673542713]
+script = ExtResource("1_556qu")
+
+[node name="DialoguePanel" type="PanelContainer" parent="." unique_id=195009766]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="DialoguePanel" unique_id=1638387822]
+layout_mode = 2
+
+[node name="SpeakerLabel" type="Label" parent="DialoguePanel/VBoxContainer" unique_id=1424953806]
+layout_mode = 2
+
+[node name="DialogueLabel" type="Label" parent="DialoguePanel/VBoxContainer" unique_id=2105403161]
+layout_mode = 2
+
+[node name="ContinueLabel" type="Label" parent="DialoguePanel/VBoxContainer" unique_id=776781023]
+layout_mode = 2
+
+[node name="FadeRect" type="ColorRect" parent="." unique_id=1008648905]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TypeTimer" type="Timer" parent="." unique_id=633394592]
+
+[node name="TextBlip" type="AudioStreamPlayer" parent="." unique_id=1197123393]

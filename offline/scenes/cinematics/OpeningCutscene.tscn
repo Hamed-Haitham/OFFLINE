@@ -8,6 +8,7 @@
 script = ExtResource("1_et7q3")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1972159454]
+position = Vector2(640, 360)
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=934683332]
 
