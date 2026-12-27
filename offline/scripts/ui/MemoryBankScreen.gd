@@ -44,6 +44,7 @@ func _on_overwrite_confirmed():
 func _create_new_game(slot_number):
 	if SaveManager.create_new_game(slot_number):
 		status_label.text = 'new memory bank created, welcome KAI'
+		get_tree().change_scene_to_file("res://scenes/cinematics/OpeningCutscene.tscn")
 		refresh_slots()
 	else: status_label.text = 'Error: Could not create save'
 func _on_back_pressed():
@@ -99,5 +100,3 @@ func _format_playtime(seconds):
 	var remaining_seconds = seconds % 60
 	return '%02d:%02d:%02d' % [hours,minutes,remaining_seconds]
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
