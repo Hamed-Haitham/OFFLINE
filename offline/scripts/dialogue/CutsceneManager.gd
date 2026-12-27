@@ -71,6 +71,25 @@ func _show_next_line():
 		_finish_current_line()
 	else:
 		type_timer.start()
+func fade_to_black(duration = 1):
+	var tween = create_tween()
+	tween.tween_property(
+		fade_rect,
+		'color',
+		Color(0,0,0,1),
+		duration
+	)
+	await tween.finished
+func fade_from_black(duration=1):
+	fade_rect.color = Color(0,0,0,1)
+	var tween = create_tween()
+	tween.tween_property(
+		fade_rect,
+		'color',
+		Color(0,0,0,0),
+		duration
+	)
+	await tween.finished
 func _finish_sequence():
 	type_timer.stop()
 	is_typing = false
