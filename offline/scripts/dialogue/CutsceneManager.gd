@@ -125,8 +125,3 @@ func _finish_current_line():
 	is_typing = false
 	dialogue_label.visible_characters = -1
 	continue_label.text = 'Press Space to Continue'
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass

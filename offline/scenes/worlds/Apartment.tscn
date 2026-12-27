@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://c4xn6dtrub8vw"]
 
-[ext_resource type="Script" uid="uid://ce8qvahbhg2mf" path="res://scenes/worlds/Background.gd" id="1_wlkti"]
 [ext_resource type="Script" uid="uid://cjg5hcv7bxgur" path="res://ApartmentProps.gd" id="2_ev0cd"]
 [ext_resource type="AudioStream" uid="uid://c27c28homk6kn" path="res://assets/audio/ambience/rain_loop.ogg" id="3_ijk1b"]
 [ext_resource type="AudioStream" uid="uid://cry73n5amurb6" path="res://assets/audio/ambience/city_hum.mp3" id="4_ep7eq"]
@@ -8,7 +7,6 @@
 [node name="Apartment" type="Node2D" unique_id=1773193923]
 
 [node name="Background" type="Node2D" parent="." unique_id=436370347]
-script = ExtResource("1_wlkti")
 
 [node name="Props" type="Node2D" parent="." unique_id=1373981761]
 script = ExtResource("2_ev0cd")

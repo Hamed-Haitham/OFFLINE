@@ -99,3 +99,10 @@ func _on_line_started(line_index,line_data):
 	)
 func _on_sequence_finished():
 	print('MERIDIAN CITY INTRODUCTION COMPLETE')
+	if SaveManager.active_slot >0:
+		SaveManager.active_data['city_intro_completed'] = true
+		SaveManager.save_current_game()
+	await  cutscene_manager.fade_to_black(1.2)
+	var error = get_tree().change_scene_to_file("res://scenes/worlds/Apartment.tscn")
+	if error != OK:
+		push_error("Could not load Kai's appartment!")
